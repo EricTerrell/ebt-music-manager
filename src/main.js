@@ -163,7 +163,7 @@ function createMenus(window) {
           type: StringLiterals.MENU_SEPARATOR
         },
         {
-          label: 'Check for &Updates', click() { checkForUpdates(); }
+          label: 'Check for &Updates...', click() { checkForUpdates(); }
         },
         {
           type: StringLiterals.MENU_SEPARATOR
@@ -175,7 +175,7 @@ function createMenus(window) {
           type: StringLiterals.MENU_SEPARATOR
         },
         {
-          label: `&About ${StringLiterals.APP_NAME}`, click() { about(); }
+          label: `&About ${StringLiterals.APP_NAME}...`, click() { about(); }
         }
       ]
     }
@@ -236,6 +236,7 @@ function createMainWindow() {
     height: windowInfo.height,
     x: windowInfo.x,
     y: windowInfo.y,
+    icon: path.join(__dirname, '../resources/icon.png'),
     webPreferences: {
       enableRemoteModule: true,
       nodeIntegration: true,

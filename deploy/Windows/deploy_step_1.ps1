@@ -22,7 +22,7 @@ Push-Location
 
 c:
 
-cd "C:\Users\erict\Documents\software development\ebt-music-manager"
+cd "C:\Users\vboxuser\Documents\software development\ebt-music-manager"
 
 $windows_setup_path = ".\setup\Output\EBT Music Manager Setup.exe"
 
@@ -31,10 +31,10 @@ if (Test-Path "$windows_setup_path")
     Remove-Item -Path "$windows_setup_path" -Force
 }
 
-Get-ChildItem -Path "C:\Users\erict\Documents\software development\ebt-music-manager-build" -Directory | Remove-Item -Recurse -Force
-Remove-Item -Path "C:\Users\erict\Documents\software development\ebt-music-manager-build\*.zip" -Force
+Get-ChildItem -Path "C:\Users\vboxuser\Documents\software development\ebt-music-manager-build" -Directory | Remove-Item -Recurse -Force
+Remove-Item -Path "C:\Users\vboxuser\Documents\software development\ebt-music-manager-build\*.zip" -Force
 
-npm run build
+npm run build-windows
 
 Write-Host "Now run Inno Setup Compiler (load ebt-music-manager/setup.iss). Build/Compile."
 
