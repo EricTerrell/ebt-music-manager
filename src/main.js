@@ -233,7 +233,9 @@ function createMainWindow() {
   mainWindow = new BrowserWindow({
     title: StringLiterals.APP_NAME,
     width: windowInfo.width,
+    minWidth: Constants.MIN_WINDOW_WIDTH,
     height: windowInfo.height,
+    minHeight: Constants.MIN_WINDOW_HEIGHT,
     x: windowInfo.x,
     y: windowInfo.y,
     icon: path.join(__dirname, '../resources/icon.png'),
@@ -281,7 +283,9 @@ function createModalWindow(windowId, fileName) {
 
   let window = new BrowserWindow({
     width: windowInfo.width,
+    minWidth: Constants.MIN_WINDOW_WIDTH,
     height: windowInfo.height,
+    minHeight: Constants.MIN_WINDOW_HEIGHT,
     parent: BrowserWindow.getFocusedWindow(),
     modal: true,
     x: windowInfo.x,
@@ -356,7 +360,7 @@ function rejectLicenseTerms() {
 
   Files.saveLicenseTerms({userAccepted: false});
 
-  app.exit(0);
+  app.quit();
 }
 
 function acceptLicenseTerms() {
@@ -423,7 +427,9 @@ function createBusyWindow(message) {
   const busyWindow = new BrowserWindow({
     title: 'Processing',
     width: windowInfo.width,
+    minWidth: Constants.MIN_WINDOW_WIDTH,
     height: windowInfo.height,
+    minHeight: Constants.MIN_WINDOW_HEIGHT,
     x: windowInfo.x,
     y: windowInfo.y,
     parent: mainWindow,
