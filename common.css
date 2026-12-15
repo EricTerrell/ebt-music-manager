@@ -3,6 +3,72 @@
     font-family: sans-serif;
 }
 
+:root {
+    color-scheme: light dark;
+    --app-background-light: white;
+    --app-background-dark: #333333;
+
+    --text-color-light: black;
+    --text-color-dark: white;
+
+    --grid-even-foreground-light: black;
+    --grid-even-background-light: white;
+
+    --grid-even-foreground-dark: black;
+    --grid-even-background-dark: lightgrey;
+
+    --grid-odd-foreground-light: black;
+    --grid-odd-background-light: lightgrey;
+
+    --grid-odd-foreground-dark: black;
+    --grid-odd-background-dark: darkgrey;
+
+    --grid-selected-foreground-light: white;
+    --grid-selected-background-light: blue;
+
+    --grid-selected-foreground-dark: white;
+    --grid-selected-background-dark: blue;
+
+    --subtle-background-light: lightgray;
+    --subtle-background-dark: #202020;
+}
+
 .tabulator-cell, .tabulator-editing {
     font-family: "Lucida Sans Unicode", sans-serif;
+}
+
+/* Odd rows */
+.tabulator .tabulator-tableholder .tabulator-table .tabulator-row.tabulator-row-odd {
+    color: light-dark(var(--grid-even-foreground-light), var(--grid-even-foreground-dark));
+    background-color: light-dark(var(--grid-even-background-light), var(--grid-even-background-dark));
+}
+
+/* Even rows */
+.tabulator .tabulator-tableholder .tabulator-table .tabulator-row.tabulator-row-even {
+    color: light-dark(var(--grid-odd-foreground-light), var(--grid-odd-foreground-dark));
+    background-color: light-dark(var(--grid-odd-background-light), var(--grid-odd-background-dark));
+}
+
+/* Change selected row background and text color */
+.tabulator .tabulator-tableholder .tabulator-table .tabulator-row.tabulator-selected {
+    color: light-dark(var(--grid-selected-foreground-light), var(--grid-selected-foreground-dark));
+    background-color: light-dark(var(--grid-selected-background-light), var(--grid-selected-background-dark));
+}
+
+/* Targets the cell container and the active input/textarea inside it */
+.tabulator-row .tabulator-cell.tabulator-editing,
+.tabulator-row .tabulator-cell.tabulator-editing input,
+.tabulator-row .tabulator-cell.tabulator-editing textarea,
+.tabulator-row .tabulator-cell.tabulator-editing select {
+    color: black;
+    background-color: lightblue;
+}
+
+body {
+    color: light-dark(white, black);
+    background-color: light-dark(var(--app-background-light), var(--app-background-dark));
+}
+
+p, label, td, span, pre, li, h1, h2, h3 {
+    color: light-dark(black, white);
 }
