@@ -21,7 +21,7 @@
 const pkg = require('../package');
 
 const remote = require('@electron/remote/main');
-const {ipcMain, Menu, shell, dialog, app, BrowserWindow} = require('electron');
+const {ipcMain, Menu, shell, dialog, app, BrowserWindow, nativeTheme} = require('electron');
 const path = require('path')
 
 const StringLiterals = require('../lib/stringLiterals');
@@ -39,6 +39,11 @@ remote.initialize();
 // Keep a global reference of the window object, if you don't, the window will
 // be closed automatically when the JavaScript object is garbage collected.
 let mainWindow;
+
+function getThemeBackground() {
+  // Must match --app-background-dark and --app-background-light in common.css
+  return nativeTheme.shouldUseDarkColors ? '#333333' : 'white';
+}
 
 wireUpUI();
 
@@ -221,6 +226,12 @@ function feedback() {
 }
 
 function createMainWindow() {
+  let settings = Files.getSettings();
+
+  settings.backgroundColor = getThemeBackground();
+
+  Files.saveSettings(settings);
+
   if (MenuUtils.displayCustomMenus()) {
     Menu.setApplicationMenu(null);
   }
@@ -231,6 +242,7 @@ function createMainWindow() {
   const windowInfo = WindowInfo.loadWindowInfo(windowId);
 
   mainWindow = new BrowserWindow({
+    backgroundColor: getThemeBackground(),
     title: StringLiterals.APP_NAME,
     width: windowInfo.width,
     minWidth: Constants.MIN_WINDOW_WIDTH,
@@ -282,6 +294,7 @@ function createModalWindow(windowId, fileName) {
   console.log(`creating window id: ${windowId} fileName: "${fileName}"`);
 
   let window = new BrowserWindow({
+    backgroundColor: getThemeBackground(),
     width: windowInfo.width,
     minWidth: Constants.MIN_WINDOW_WIDTH,
     height: windowInfo.height,
@@ -425,6 +438,7 @@ function createBusyWindow(message) {
   const windowInfo = WindowInfo.loadWindowInfo(windowId);
 
   const busyWindow = new BrowserWindow({
+    backgroundColor: getThemeBackground(),
     title: 'Processing',
     width: windowInfo.width,
     minWidth: Constants.MIN_WINDOW_WIDTH,

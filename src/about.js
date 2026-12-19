@@ -26,6 +26,7 @@ const StringLiterals = require('./lib/stringLiterals');
 const AppInfo = require('./lib/appInfo');
 const WindowUtils = require('./lib/windowUtils');
 const DialogBoxUtils = require('./lib/dialogBoxUtils');
+const Files = require('./lib/files');
 
 wireUpUI();
 
@@ -47,7 +48,20 @@ function wireUpUI() {
     DialogBoxUtils.setupEscapeToClose();
 
     licenseTermsButton.addEventListener(StringLiterals.CLICK, () => {
-        WindowUtils.createWindow('license_terms', true,() => {licenseTermsButton.disabled = false});
+        const licenseTermsWindow = WindowUtils.createWindow('license_terms', true,() => {licenseTermsButton.disabled = false});
+
+        licenseTermsWindow.webContents.on('destroyed', () => {
+            const accepted = Files.getLicenseTerms().userAccepted;
+            console.log(`accepted ${accepted}`);
+
+            if (accepted) {
+                ipcRenderer.invoke(StringLiterals.ACCEPT_LICENSE_TERMS).then();
+            } else {
+                ipcRenderer.invoke(StringLiterals.REJECT_LICENSE_TERMS).then();
+
+                window.close();
+            }
+        })
     });
 
     document.querySelector('#feedback').addEventListener(StringLiterals.CLICK, () => {

@@ -1112,13 +1112,17 @@ function wireUpUI() {
     function checkSettings() {
         const settings = Files.getSettings();
 
+        console.log(`checkSettings: settings: "${JSON.stringify(settings.sourceFolder)}"`);
+        console.log(`checkSettings: settings.sourceFolder: "${settings.sourceFolder}"`);
+        console.log(`checkSettings: settings.targetFolder: "${settings.targetFolder}"`);
+
         if (settings.sourceFolder === undefined || settings.targetFolder === undefined ||
             !fs.existsSync(settings.sourceFolder) || !fs.existsSync(settings.targetFolder)) {
 
             const options = {
                 type: StringLiterals.DIALOG_INFO,
                 title: 'Specify Settings',
-                message: 'Source and Target Folders not specified or do not exist',
+                message: 'Source and/or Target Folders not specified or do not exist',
                 buttons: Constants.OK,
                 defaultId: 0,
                 cancelId: 2
@@ -1157,6 +1161,19 @@ function wireUpUI() {
         remote.require("@electron/remote/main").enable(licenseTermsWindow.webContents)
 
         licenseTermsWindow.on(StringLiterals.CLOSED, () => {
+            const licenseTerms = Files.getLicenseTerms();
+            console.log(`licenseTerms ${licenseTerms}`);
+
+            const accepted = Files.getLicenseTerms().userAccepted;
+
+            console.log(`accepted ${accepted}`);
+
+            if (accepted) {
+                ipcRenderer.invoke(StringLiterals.ACCEPT_LICENSE_TERMS).then();
+            } else {
+                ipcRenderer.invoke(StringLiterals.REJECT_LICENSE_TERMS).then();
+            }
+
             checkSettings();
             checkVersion();
         })
