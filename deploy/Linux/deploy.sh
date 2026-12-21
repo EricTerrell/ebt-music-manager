@@ -22,8 +22,6 @@ echo ""
 
 cd ../..
 
-pwd
-
 sw_dev_folder="/home/eric/Documents/software development"
 build_folder="$sw_dev_folder/ebt-music-manager-build"
 
@@ -45,6 +43,10 @@ chmod +x ebt-music-manager-linux-x64/ebt-music-manager
 
 tar -czvf ebt-music-manager-linux-arm64.tar.gz ebt-music-manager-linux-arm64
 tar -czvf ebt-music-manager-linux-x64.tar.gz ebt-music-manager-linux-x64
+
+cd "${HOME}/Documents/software development/ebt-music-manager/create-debian-packages"
+
+./create-all-debian-packages.sh "${build_folder}"
 
 echo ""
 echo "Finished Building Installs"
